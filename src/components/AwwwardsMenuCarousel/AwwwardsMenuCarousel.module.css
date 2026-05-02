@@ -1,0 +1,521 @@
+/* ══════════════════════════════════════════════
+   AWWWARDS MENU CAROUSEL — CSS MODULE
+   Layout: absolute marquee (z-0) + relative slider (z-10)
+   ══════════════════════════════════════════════ */
+
+/* ── Section shell ── */
+.section {
+  position: relative;
+  padding: 100px 0 80px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 8% 6%, rgba(244, 166, 33, 0.12), transparent 22%),
+    radial-gradient(circle at 90% 10%, rgba(217, 92, 26, 0.1), transparent 24%),
+    linear-gradient(180deg, #fdfaf4 0%, #f5ece0 100%);
+}
+
+/* ── Section header (above slider) ── */
+.header {
+  position: relative;
+  z-index: 20;
+  max-width: 1280px;
+  margin: 0 auto 52px;
+  padding: 0 24px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 14px;
+  margin-bottom: 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(243, 162, 39, 0.22);
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--accent-orange);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 12px rgba(244, 166, 33, 0.1);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 4.6vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+  color: var(--text-dark);
+  text-wrap: balance;
+  margin-bottom: 14px;
+}
+
+.subtitle {
+  max-width: 38rem;
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+/* ══════════════════════════════════════════════
+   OUTER WRAPPER — clips fades, hosts marquee + track
+   ══════════════════════════════════════════════ */
+.outerWrap {
+  position: relative;
+  /* DO NOT set overflow: hidden here — it would clip the horizontal scroll track.
+     Clipping is handled per-layer instead. */
+}
+
+/* ══════════════════════════════════════════════
+   MARQUEE BACKGROUND — z-0, absolutely positioned
+   ══════════════════════════════════════════════ */
+.marqueeBg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  /* Clip the marquee vertically without touching the horizontal scroller */
+  overflow: hidden;
+}
+
+.marqueeTrack {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 12px 0;
+  will-change: transform;
+}
+
+.marqueeRow {
+  display: flex;
+  overflow: hidden;
+}
+
+.marqueeInner {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: marqueeScroll 38s linear infinite;
+  will-change: transform;
+}
+
+.marqueeRowReverse .marqueeInner {
+  animation-direction: reverse;
+  animation-duration: 44s;
+}
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.marqueeWord {
+  /* Outline / ghost text effect */
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 12vw, 10rem);
+  font-weight: 900;
+  line-height: 0.92;
+  white-space: nowrap;
+  padding-right: 0.22em;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(217, 92, 26, 0.14);
+  user-select: none;
+}
+
+/* ══════════════════════════════════════════════
+   HORIZONTAL SNAP TRACK — z-10
+   ══════════════════════════════════════════════ */
+.track {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  gap: 28px;
+  overflow-x: auto;
+  overflow-y: visible;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding: 32px 64px 48px;
+  cursor: grab;
+}
+
+/* Hide scrollbar but keep functionality */
+.track::-webkit-scrollbar { display: none; }
+.track { scrollbar-width: none; -ms-overflow-style: none; }
+
+.track:active {
+  cursor: grabbing;
+}
+
+.slide {
+  flex-shrink: 0;
+  scroll-snap-align: center;
+  width: 340px;
+}
+
+/* First / last slide extra inset so cards peek elegantly */
+.slide:first-child { margin-left: max(0px, calc((100vw - 1280px) / 2)); }
+.slide:last-child  { margin-right: max(0px, calc((100vw - 1280px) / 2)); }
+
+/* ══════════════════════════════════════════════
+   FADE EDGE MASKS
+   ══════════════════════════════════════════════ */
+.fadeLeft,
+.fadeRight {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 15;
+  width: 80px;
+  pointer-events: none;
+}
+
+.fadeLeft {
+  left: 0;
+  background: linear-gradient(to right, rgba(253, 250, 244, 0.96), rgba(253, 250, 244, 0));
+}
+
+.fadeRight {
+  right: 0;
+  background: linear-gradient(to left, rgba(245, 236, 224, 0.96), rgba(245, 236, 224, 0));
+}
+
+/* ══════════════════════════════════════════════
+   PREMIUM CARD
+   ══════════════════════════════════════════════ */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 520px;
+  padding: 24px 24px 28px;
+  border-radius: 32px;
+  border: 1px solid rgba(215, 190, 165, 0.56);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 249, 241, 0.96));
+  backdrop-filter: blur(18px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    0 24px 48px rgba(48, 21, 13, 0.1),
+    0 8px 18px rgba(48, 21, 13, 0.06);
+  overflow: hidden;
+  transition: box-shadow 0.3s ease;
+  cursor: grab;
+}
+
+.card:active {
+  cursor: grabbing;
+}
+
+/* Sheen overlay */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.6) 0%, transparent 48%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Watermark number */
+.cardNum {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: 5rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(200, 140, 80, 0.16);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Badge */
+.badge {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  align-self: flex-start;
+  min-height: 28px;
+  padding: 0 12px;
+  margin-bottom: 12px;
+  border-radius: 999px;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.badge--gold {
+  background: linear-gradient(180deg, #ffe494, #f4a621);
+  color: #2f170c;
+}
+
+.badge--orange {
+  background: linear-gradient(180deg, #ffcb8a, #e67020);
+  color: #fff;
+}
+
+.badge--red {
+  background: linear-gradient(180deg, #e88058, #b8421a);
+  color: #fff;
+}
+
+.badge--green {
+  background: linear-gradient(180deg, #5bc18a, #2f8b5a);
+  color: #fff;
+}
+
+/* ── Image stage ── */
+.imageStage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 220px;
+  margin: 0 -8px 20px;
+  /* subtle warm radial glow behind image */
+  background: radial-gradient(ellipse at 50% 60%, rgba(244, 166, 33, 0.12), transparent 68%);
+  overflow: visible;
+}
+
+.imageWrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: center bottom;
+}
+
+.image {
+  width: auto;
+  height: 200px;
+  max-width: 90%;
+  object-fit: contain;
+  object-position: center;
+  filter: drop-shadow(0 20px 24px rgba(48, 21, 13, 0.22));
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ── Body ── */
+.body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.category {
+  display: inline-block;
+  margin-bottom: 4px;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-orange);
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: 1.38rem;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.desc {
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  flex: 1;
+  margin-bottom: 16px;
+}
+
+/* Size pills */
+.sizes {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.sizeBtn {
+  min-height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(200, 150, 100, 0.24);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--text-dark);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sizeBtn:hover {
+  border-color: rgba(244, 166, 33, 0.36);
+  background: rgba(255, 245, 225, 0.9);
+}
+
+.sizeBtnActive {
+  border-color: rgba(244, 166, 33, 0.5);
+  background: linear-gradient(180deg, #fff4ca, #ffd87a);
+  color: #2f1b12;
+  box-shadow: 0 4px 10px rgba(244, 166, 33, 0.2);
+}
+
+/* ── Footer: price + add btn ── */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.priceBlock {
+  display: flex;
+  flex-direction: column;
+}
+
+.priceEyebrow {
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 1px;
+}
+
+.price {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  /* Glowing orange price */
+  background: linear-gradient(180deg, #ff9b3b, #e65c00);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 6px rgba(230, 92, 0, 0.28));
+}
+
+/* Add to Cart pill */
+.addBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: none;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 46%),
+    linear-gradient(180deg, #fff2c2 0%, #f4be52 36%, var(--accent-gold) 72%, #cc6e0e 100%);
+  color: #2e170c;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 10px 22px rgba(201, 108, 16, 0.28);
+  transition: box-shadow 0.25s ease, transform 0.18s ease;
+}
+
+.addBtn:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 14px 28px rgba(201, 108, 16, 0.38);
+  transform: translateY(-1px);
+}
+
+.addBtnDone {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0) 40%),
+    linear-gradient(180deg, #5bc18a 0%, #2f8b5a 100%);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 8px 18px rgba(47, 139, 90, 0.26);
+}
+
+/* ── Drag hint ── */
+.hint {
+  position: relative;
+  z-index: 20;
+  margin-top: 16px;
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(111, 83, 69, 0.45);
+}
+
+/* ══════════════════════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════════════════════ */
+@media (max-width: 960px) {
+  .track {
+    padding: 28px 32px 40px;
+  }
+
+  .slide {
+    width: 300px;
+  }
+
+  .slide:first-child,
+  .slide:last-child {
+    margin-inline: 0;
+  }
+
+  .fadeLeft,
+  .fadeRight {
+    width: 48px;
+  }
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 72px 0 60px;
+  }
+
+  .track {
+    padding: 24px 20px 36px;
+    gap: 18px;
+  }
+
+  .slide {
+    width: 280px;
+  }
+
+  .marqueeWord {
+    -webkit-text-stroke-width: 1px;
+  }
+
+  .image {
+    height: 170px;
+  }
+}

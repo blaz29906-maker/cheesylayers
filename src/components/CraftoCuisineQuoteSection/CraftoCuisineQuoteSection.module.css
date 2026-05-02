@@ -1,0 +1,411 @@
+.section {
+  position: relative;
+  z-index: 2;
+  overflow: visible;
+  min-height: 780px;
+  padding: 178px 0 104px;
+  background:
+    radial-gradient(circle at 18% 68%, rgba(200, 154, 75, 0.12), transparent 20%),
+    radial-gradient(circle at 82% 34%, rgba(143, 75, 44, 0.1), transparent 22%),
+    linear-gradient(180deg, #fffdf8 0%, #f7efe6 100%);
+  color: #302d29;
+}
+
+.section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    linear-gradient(90deg, rgba(48, 45, 41, 0.035) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(48, 45, 41, 0.03) 1px, transparent 1px);
+  background-size: 94px 94px;
+  pointer-events: none;
+}
+
+.section::after {
+  content: none;
+}
+
+.marquee {
+  position: absolute;
+  top: clamp(-94px, -6vw, -58px);
+  left: 0;
+  z-index: 1;
+  overflow: hidden;
+  width: 100%;
+  min-width: 100%;
+  height: clamp(118px, 12vw, 176px);
+  white-space: nowrap;
+}
+
+.marqueeTrack {
+  display: flex;
+  gap: clamp(34px, 4.5vw, 78px);
+  width: max-content;
+  height: 100%;
+  align-items: center;
+  white-space: nowrap;
+  animation: cuisineMarquee 28s linear infinite;
+  will-change: transform;
+}
+
+.marqueeTrack span,
+.marqueeTrack strong {
+  font-family: var(--font-script);
+  font-size: clamp(4.8rem, 9.2vw, 8.8rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  filter: drop-shadow(0 8px 14px rgba(48, 21, 13, 0.12));
+}
+
+.marqueeTrack span {
+  color: transparent;
+  -webkit-text-stroke: 1.35px rgba(200, 154, 75, 0.72);
+  text-stroke: 1.35px rgba(200, 154, 75, 0.72);
+}
+
+.marqueeTrack strong {
+  color: #302d29;
+  -webkit-text-stroke: 0.6px rgba(200, 154, 75, 0.24);
+  text-stroke: 0.6px rgba(200, 154, 75, 0.24);
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.74),
+    0 8px 18px rgba(48, 21, 13, 0.12);
+}
+
+@keyframes cuisineMarquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.shell {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(210px, 0.58fr) minmax(360px, 720px) minmax(210px, 0.58fr);
+  gap: clamp(24px, 4vw, 58px);
+  align-items: center;
+  width: min(1360px, calc(100% - 40px));
+  min-height: 560px;
+  margin: 0 auto;
+  padding-top: 88px;
+}
+
+.quoteWrap {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.quoteIcon {
+  display: inline-grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  margin-bottom: 28px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #d5a147, #b87922);
+  color: #fffaf2;
+  font-family: var(--font-display);
+  font-size: 4.8rem;
+  font-weight: 900;
+  line-height: 0.75;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 18px 40px rgba(99, 56, 22, 0.18);
+}
+
+.quote {
+  max-width: 15.5ch;
+  margin: 0;
+  color: #302d29;
+  font-family: var(--font-script);
+  font-size: clamp(2.8rem, 5vw, 4.65rem);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.author {
+  margin: 20px 0 34px;
+  color: #b87922;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.markerRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 22px;
+}
+
+.marker {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  color: rgba(48, 45, 41, 0.62);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.markerImageWrap {
+  display: grid;
+  place-items: center;
+  width: 82px;
+  height: 82px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #eee7df;
+  box-shadow: inset 0 0 0 1px rgba(48, 45, 41, 0.06);
+}
+
+.markerImage {
+  width: 110%;
+  height: 110%;
+  object-fit: contain;
+  filter: grayscale(1) contrast(0.92) opacity(0.82);
+}
+
+.foodPlate {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+}
+
+.foodPlateLeft {
+  align-self: end;
+  margin-bottom: 24px;
+}
+
+.foodPlateRight {
+  align-self: start;
+  margin-top: 74px;
+}
+
+.rightGarnish {
+  position: absolute;
+  z-index: 0;
+  top: -54px;
+  left: -116px;
+  width: min(128%, 430px);
+  height: auto;
+  object-fit: contain;
+  opacity: 0.94;
+  transform: rotate(-5deg);
+  filter:
+    drop-shadow(0 16px 18px rgba(48, 21, 13, 0.08))
+    saturate(1.08);
+  pointer-events: none;
+  user-select: none;
+}
+
+.plateImage {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 340px);
+  height: auto;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 28px 28px rgba(48, 21, 13, 0.12))
+    saturate(1.03);
+}
+
+.note {
+  position: absolute;
+  display: inline-block;
+  color: #c58a29;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1.7vw, 1.65rem);
+  font-weight: 900;
+  line-height: 0.92;
+  transform: rotate(-5deg);
+  text-shadow: 0 6px 16px rgba(255, 255, 255, 0.9);
+}
+
+.note::before {
+  content: '';
+  position: absolute;
+  width: 74px;
+  height: 42px;
+  border-top: 3px solid #302d29;
+  border-left: 3px solid #302d29;
+  border-radius: 70% 0 0;
+  opacity: 0.82;
+}
+
+.noteLeft {
+  right: -6px;
+  bottom: 58px;
+}
+
+.noteLeft::before {
+  right: 92%;
+  bottom: 18px;
+  transform: rotate(20deg);
+}
+
+.noteRight {
+  left: -6px;
+  bottom: 68px;
+}
+
+.noteRight::before {
+  left: 96%;
+  bottom: 18px;
+  transform: rotate(156deg);
+}
+
+.scrollHint {
+  position: absolute;
+  right: 34px;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  color: #302d29;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+}
+
+.scrollHint::after {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 82px;
+  background: #302d29;
+}
+
+@media (max-width: 1080px) {
+  .shell {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding-top: 110px;
+  }
+
+  .foodPlate {
+    position: absolute;
+    width: min(42vw, 260px);
+    opacity: 0.48;
+  }
+
+  .foodPlateLeft {
+    left: 0;
+    bottom: 34px;
+  }
+
+  .foodPlateRight {
+    right: 0;
+    top: 118px;
+  }
+
+  .rightGarnish {
+    top: -36px;
+    left: -72px;
+    width: min(150%, 330px);
+    opacity: 0.72;
+  }
+
+  .quoteWrap {
+    position: relative;
+    z-index: 2;
+    width: min(720px, 100%);
+    margin: 0 auto;
+  }
+
+  .note {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .section {
+    min-height: 690px;
+    padding: 116px 0 76px;
+  }
+
+  .section::after {
+    content: none;
+  }
+
+  .marquee {
+    top: clamp(-62px, -10vw, -38px);
+    height: clamp(92px, 21vw, 132px);
+  }
+
+  .marqueeTrack {
+    animation-duration: 22s;
+  }
+
+  .marqueeTrack span,
+  .marqueeTrack strong {
+    font-size: clamp(3.6rem, 15.5vw, 5.6rem);
+  }
+
+  .shell {
+    width: min(100% - 28px, 680px);
+    min-height: 520px;
+    padding-top: 96px;
+  }
+
+  .quoteIcon {
+    width: 62px;
+    height: 62px;
+    margin-bottom: 22px;
+    font-size: 4rem;
+  }
+
+  .quote {
+    max-width: 13ch;
+    font-size: clamp(2.35rem, 12vw, 3.4rem);
+  }
+
+  .author {
+    margin-bottom: 24px;
+  }
+
+  .markerRow {
+    gap: 12px;
+  }
+
+  .markerImageWrap {
+    width: 64px;
+    height: 64px;
+  }
+
+  .marker {
+    font-size: 0.58rem;
+  }
+
+  .foodPlate {
+    width: min(46vw, 170px);
+    opacity: 0.34;
+  }
+
+  .rightGarnish {
+    top: -22px;
+    left: -46px;
+    width: 220px;
+  }
+
+  .scrollHint {
+    display: none;
+  }
+}

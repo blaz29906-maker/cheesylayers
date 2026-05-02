@@ -1,0 +1,230 @@
+.showcase {
+  position: relative;
+  padding: 82px 0 84px;
+  background:
+    radial-gradient(circle at 50% 24%, rgba(244, 166, 33, 0.22), transparent 20%),
+    radial-gradient(circle at 18% 12%, rgba(217, 92, 26, 0.2), transparent 22%),
+    linear-gradient(180deg, #6e2516 0%, #32140d 36%, #170b08 100%);
+  overflow: hidden;
+}
+
+.showcase::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0) 24%),
+    radial-gradient(circle at 20% 70%, rgba(255, 171, 66, 0.12), transparent 18%);
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.decorLayer {
+  position: absolute;
+  inset: 0 0 18px;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+.decorImage {
+  object-fit: cover;
+  object-position: center 24%;
+  filter:
+    saturate(1.08)
+    drop-shadow(0 16px 12px rgba(0, 0, 0, 0.22));
+}
+
+.header {
+  position: relative;
+  z-index: 4;
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto 0;
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+}
+
+.eyebrowPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  min-height: 36px;
+  padding: 0 19px;
+  border-radius: 99px;
+  background: rgba(255, 245, 232, 0.1);
+  border: 1px solid rgba(255, 228, 198, 0.18);
+  color: rgba(255, 238, 216, 0.92);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  backdrop-filter: blur(10px);
+}
+
+.title {
+  display: grid;
+  justify-items: center;
+  gap: 0.02em;
+  max-width: none;
+  font-size: clamp(2.7rem, 4.15vw, 4.1rem);
+  line-height: 0.94;
+  color: #fff3e3;
+  letter-spacing: -0.045em;
+  text-shadow: 0 18px 34px rgba(0, 0, 0, 0.28);
+  font-feature-settings: 'liga' 1, 'kern' 1;
+}
+
+.titleLine {
+  display: block;
+  white-space: nowrap;
+}
+
+.subtitle {
+  max-width: 34rem;
+  font-size: 0.95rem;
+  color: rgba(255, 232, 206, 0.8);
+  line-height: 1.72;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.bandReveal {
+  position: relative;
+  z-index: 3;
+  margin-top: -148px;
+}
+
+.visualBand {
+  position: relative;
+  width: min(100%, 1640px);
+  margin: 0 auto;
+  padding: 0 clamp(16px, 3.4vw, 42px);
+  overflow: hidden;
+}
+
+.visualBand::before {
+  content: '';
+  position: absolute;
+  inset: 8% 8% auto;
+  height: 56%;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(244, 166, 33, 0.26), rgba(244, 166, 33, 0) 68%);
+  filter: blur(42px);
+  opacity: 0.82;
+  pointer-events: none;
+}
+
+.imageStage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 6.7;
+}
+
+.imageStage::after {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -4%;
+  height: 18%;
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.4), transparent 72%);
+  filter: blur(24px);
+  pointer-events: none;
+}
+
+.showcaseImage {
+  object-fit: contain !important;
+  object-position: center 38%;
+  filter:
+    saturate(1.06)
+    contrast(1.04)
+    drop-shadow(0 34px 24px rgba(0, 0, 0, 0.34));
+}
+
+@media (max-width: 900px) {
+  .showcase {
+    padding: 76px 0 78px;
+  }
+
+  .header {
+    max-width: 760px;
+    margin-bottom: 22px;
+    gap: 11px;
+  }
+
+  .title {
+    font-size: clamp(2.3rem, 4.75vw, 3.45rem);
+    line-height: 0.95;
+  }
+
+  .subtitle {
+    max-width: 31rem;
+    font-size: 0.93rem;
+  }
+
+  .imageStage {
+    aspect-ratio: 15 / 7.8;
+  }
+
+  .bandReveal {
+    margin-top: -104px;
+  }
+}
+
+@media (max-width: 640px) {
+  .showcase {
+    padding: 66px 0 70px;
+  }
+
+  .header {
+    gap: 10px;
+    margin-bottom: 0;
+  }
+
+  .eyebrowPill {
+    min-height: 34px;
+    padding: 0 15px;
+    font-size: 0.64rem;
+    letter-spacing: 0.13em;
+  }
+
+  .title {
+    font-size: clamp(2.15rem, 9.2vw, 2.95rem);
+    line-height: 0.97;
+  }
+
+  .titleLine {
+    white-space: normal;
+  }
+
+  .subtitle {
+    max-width: 28rem;
+    font-size: 0.91rem;
+    line-height: 1.68;
+  }
+
+  .visualBand {
+    padding: 0 14px;
+  }
+
+  .imageStage {
+    aspect-ratio: 4 / 3.2;
+  }
+
+  .bandReveal {
+    margin-top: -62px;
+  }
+
+  .decorLayer {
+    inset: 22px -42% 18px;
+    opacity: 0.72;
+  }
+
+  .showcaseImage {
+    object-position: center 45%;
+  }
+}

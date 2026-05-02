@@ -1,0 +1,34 @@
+.textReveal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.28em;
+  perspective: 600px;
+}
+
+.lineReveal {
+  flex-direction: column;
+  gap: 0.04em;
+}
+
+.wordWrap {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.06em;
+}
+
+.word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.lineWrap {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+
+.line {
+  display: block;
+  will-change: transform, opacity;
+}

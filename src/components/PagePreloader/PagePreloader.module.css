@@ -1,0 +1,98 @@
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.curtainTop,
+.curtainBottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  background:
+    radial-gradient(circle at 50% 80%, rgba(244, 166, 33, 0.18), transparent 30%),
+    linear-gradient(180deg, #1a0e0a 0%, #2a1410 50%, #1a0e0a 100%);
+}
+
+.curtainTop {
+  top: 0;
+  border-bottom: 1px solid rgba(255, 200, 120, 0.08);
+}
+
+.curtainBottom {
+  bottom: 0;
+  border-top: 1px solid rgba(255, 200, 120, 0.08);
+}
+
+.center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.logoWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.logoIcon {
+  width: 72px;
+  height: 72px;
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0) 44%),
+    linear-gradient(180deg, #ffe2a0 0%, #ffbf45 42%, #f4a621 76%, #e89a15 100%);
+  color: #2f170c;
+  font-family: var(--font-script);
+  font-size: 1.8rem;
+  letter-spacing: 0.04em;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 20px 40px rgba(212, 126, 17, 0.25),
+    0 0 80px rgba(244, 166, 33, 0.15);
+}
+
+.logoText {
+  font-family: var(--font-script);
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+  letter-spacing: 0.22em;
+  color: rgba(255, 244, 228, 0.92);
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+}
+
+.progressTrack {
+  width: 140px;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 224, 179, 0.12);
+  overflow: hidden;
+}
+
+.progressBar {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ffbf45, #f4a621, #e89a15);
+  transform-origin: left;
+  box-shadow: 0 0 12px rgba(244, 166, 33, 0.4);
+}
+
+.tagline {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 230, 200, 0.5);
+}
